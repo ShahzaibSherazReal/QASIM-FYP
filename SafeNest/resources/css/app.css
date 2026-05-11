@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root[data-bs-theme='light'] {
+    --sn-bg: #f4f6f9;
+    --sn-surface: #ffffff;
+    --sn-surface-2: #eef2f7;
+    --sn-text: #1a2234;
+    --sn-muted: #5c6578;
+    --sn-accent: #0d6efd;
+    --sn-accent-2: #6f42c1;
+    --sn-border: rgba(26, 34, 52, 0.08);
+    --sn-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+    --sn-glow: rgba(13, 110, 253, 0.2);
+}
+
+:root[data-bs-theme='dark'] {
+    --sn-bg: #0b1020;
+    --sn-surface: #121a2f;
+    --sn-surface-2: #1a2540;
+    --sn-text: #e8ecf5;
+    --sn-muted: #9aa4bd;
+    --sn-accent: #4dabf7;
+    --sn-accent-2: #b197fc;
+    --sn-border: rgba(232, 236, 245, 0.08);
+    --sn-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --sn-glow: rgba(77, 171, 247, 0.28);
+}
+
+html,
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background:
+        radial-gradient(900px 600px at -10% 0%, color-mix(in srgb, var(--sn-accent) 22%, transparent), transparent 60%),
+        radial-gradient(1000px 600px at 120% -10%, color-mix(in srgb, var(--sn-accent-2) 20%, transparent), transparent 58%),
+        var(--sn-bg);
+    color: var(--sn-text);
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+.sn-page-shell {
+    position: relative;
+    isolation: isolate;
+}
+
+.sn-page-shell::before {
+    content: '';
+    position: fixed;
+    width: 22rem;
+    height: 22rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, var(--sn-glow), transparent 70%);
+    top: -8rem;
+    right: -7rem;
+    filter: blur(8px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.sn-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.sn-hero {
+    background: radial-gradient(1200px 500px at 10% -10%, rgba(13, 110, 253, 0.25), transparent),
+        radial-gradient(900px 400px at 90% 0%, rgba(111, 66, 193, 0.22), transparent);
+}
+
+.sn-card {
+    background: linear-gradient(160deg, color-mix(in srgb, var(--sn-surface) 93%, white), var(--sn-surface));
+    border: 1px solid var(--sn-border);
+    box-shadow: var(--sn-shadow);
+    border-radius: 1.1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sn-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.24);
+    border-color: color-mix(in srgb, var(--sn-accent) 38%, var(--sn-border));
+}
+
+.sn-badge-ai {
+    background: linear-gradient(120deg, rgba(13, 110, 253, 0.15), rgba(111, 66, 193, 0.2));
+    border: 1px solid var(--sn-border);
+}
+
+.navbar-brand span {
+    letter-spacing: 0.02em;
+}
+
+.sn-surface {
+    background: var(--sn-surface);
+}
+
+.sn-glass {
+    background: color-mix(in srgb, var(--sn-surface) 72%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--sn-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    border-radius: 1rem;
+}
+
+.sn-gradient-text {
+    background: linear-gradient(100deg, var(--sn-accent), var(--sn-accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sn-fade-up {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: snFadeUp 0.45s ease forwards;
+}
+
+.sn-float {
+    animation: snFloat 8s ease-in-out infinite;
+    will-change: transform;
+}
+
+.sn-fade-up.sn-float {
+    animation: snFadeUp 0.45s ease forwards, snFloat 4.8s ease-in-out 0.45s infinite;
+}
+
+@keyframes snFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+.btn {
+    border-radius: 0.8rem;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, var(--sn-accent), var(--sn-accent-2));
+    border-color: color-mix(in srgb, var(--sn-accent-2) 70%, var(--sn-accent));
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--sn-accent) 34%, transparent);
+}
+
+.btn-outline-primary {
+    border-color: color-mix(in srgb, var(--sn-accent) 50%, var(--sn-border));
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.75rem;
+    border-color: var(--sn-border);
+    background: color-mix(in srgb, var(--sn-surface) 92%, transparent);
+    color: var(--sn-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: color-mix(in srgb, var(--sn-accent) 60%, var(--sn-border));
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--sn-accent) 22%, transparent);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--sn-border);
+}
+
+.list-group-item {
+    border-color: var(--sn-border);
+    background: transparent;
+    color: var(--sn-text);
+}
+
+.list-group-item.active {
+    background: linear-gradient(120deg, color-mix(in srgb, var(--sn-accent) 26%, transparent), color-mix(in srgb, var(--sn-accent-2) 30%, transparent));
+    border-color: color-mix(in srgb, var(--sn-accent) 50%, var(--sn-border));
+}
+
+.dropdown-menu {
+    border-radius: 0.9rem;
+    border-color: var(--sn-border);
+    background: color-mix(in srgb, var(--sn-surface) 90%, transparent);
+    backdrop-filter: blur(10px);
+}
+
+@keyframes snFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
